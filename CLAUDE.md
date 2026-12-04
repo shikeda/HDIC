@@ -75,6 +75,25 @@ Cross-references between dictionaries are embedded in the main files (e.g., `TSJ
 - **Historical annotations**: Preserve embedded annotations exactly as they appear
 - **IDS notation**: Some `Entry_original` cells contain IDS (Ideographic Description Sequences) like `⿸疒⿱龷天` for unencoded characters — handle these as-is
 
+## KRMとの用語・値の違い(日国ID)
+
+TSJ_wakun.tsv の `nikkoku_id` は、KRM(`krm_wakun.tsv`)の `japan_knowledge_id` に相当する。
+カラム名は意図的に異なるため、**どちらかに合わせて改名してはならない**
+(KRM側は https://shikeda.github.io/ で詳細なドキュメントを公開済みで、TSJ側は `nikkoku_id` のまま維持する)。
+
+| 項目 | KRM `japan_knowledge_id` | TSJ `nikkoku_id` |
+|---|---|---|
+| 粒度 | 和訓単位(1和訓1行) | 見出し単位(1見出し1行) |
+| 値あり | URLの「20020」以降の英数字 | 同左(20文字のID) |
+| 確認できない場合 | 文字列 `null`(空値・`N/A` は不可) | `N/A` と空値が混在(整理方針は別途検討中) |
+| 付随カラム | なし | `nikkoku_example_check`(用例確認の結果) |
+
+作業時の注意:
+- `nikkoku_id` の列名を変更しない。
+- KRMとTSJを横断して処理する場合は、「確認できない」の表記が異なることを前提とする。
+  (`null` / `N/A` / 空値を、同じ意味として扱う処理を安易に書かない)
+- TSJの `N/A` と空値の扱いは、現時点では統一も変更もしない。決定後に本節を更新する。
+
 ## Analysis Tools and Libraries
 
 Preferred Python libraries for sample scripts:

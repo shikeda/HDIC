@@ -1,17 +1,20 @@
-# TSJ_ndl.tsv の NIJL URL のドメイン置換（kotenseki → kokusho）
+# TSJ_ndl.tsv の NIJL URL の修正（ドメイン置換 kotenseki → kokusho、および `/viewer/` の削除）
 
 ## 概要
 
 `TSJ_ndl.tsv` の第5列 `NIJL_Shoryobu_micro` にある国文学研究資料館（NIJL）の
 URLのドメインを、`kotenseki.nijl.ac.jp` から `kokusho.nijl.ac.jp` に置換した
-（787行）。パス部分は変えていない。データの意味は変わらず、リンク先の
-移転に追随するための修正である。
+（787行、`8683a3a`）。この時点ではパス部分は変えなかった。その後、新サイトでは
+`/viewer/` のパスがなく画像が表示されないことが分かり、同じ787行から `/viewer/` を
+削除した（`e825c1a`、後述「追加修正」）。いずれも、リンク先の移転に追随するための
+修正で、データの意味は変わらない。
 
 ## 検出方法
 
 編集者（池田証壽氏）から、置換案（対象・手順・影響範囲）が示された。案によれば、
 置換後のURL（例: `https://kokusho.nijl.ac.jp/biblio/100290337/viewer/9`）は、
-パスを変えずに `curl` で200が返ることが事前に確認されている。
+パスを変えずに `curl` で200が返ることが事前に確認されている（ただし、後述のとおり、
+`/viewer/` を含むこのパスでは画像が表示されなかった。HTTP 200は画像表示を保証しなかった）。
 旧ドメインが使えなくなった具体的な経緯（ドメインの移転、証明書の不一致）の
 詳細は、案に項目として挙がっているのみで、本ログでは未確認とする。
 
@@ -36,7 +39,37 @@ URLのドメインを、`kotenseki.nijl.ac.jp` から `kokusho.nijl.ac.jp` に�
 
 コミット: `8683a3a`
 
-## 結果
+## 追加修正: `/viewer/` の削除
+
+### 問題
+
+編集者の説明による: 国書データベースの新サイトに `/viewer/` のパスはなく、書誌詳細は
+`/biblio/{書誌ID}/{コマ番号}` の形式である。ドメインを置換しただけの URL
+（`https://kokusho.nijl.ac.jp/biblio/100290337/viewer/29`）では、画像が表示されない。
+
+### 修正内容
+
+**TSJ_ndl.tsv**
+
+- 置換: `sed -i 's#https://kokusho\.nijl\.ac\.jp/biblio/\([0-9]*\)/viewer/#https://kokusho.nijl.ac.jp/biblio/\1/#'`
+  （例: `.../biblio/100290337/viewer/9` → `.../biblio/100290337/9`）
+- 置換前、`/viewer/` を含む行は787行で、すべて上記パターンに一致した
+  （書誌IDはすべて `100290337`）。
+- 変更した787行は、`/viewer/` を `/` に置き換えた以外の差がない
+  （変更前後の行を突き合わせて確認）。`#N/A` の2行（342〜343行目）は変更していない。
+- ヘッダー: `Version` 1.1.4 → 1.1.5。`Last update` は同日（2026-12-08）のため変わらない。
+
+コミット: `e825c1a`
+
+### 結果
+
+- `/viewer/`: 787件 → 0件。`biblio/{ID}/{コマ番号}` の形の行: 787行。
+- `count_basic_stats.py TSJ_ndl.tsv`: `irregular_row_count = 0`、
+  `max_column_count_seen = 5`（`column_count = 5`）。
+- 修正後のURLで画像が表示されることは、作業者（Claude）は確認していない
+  （新サイトの仕様は編集者の説明による）。
+
+## 結果（ドメイン置換 `8683a3a` の時点）
 
 - 置換前: `kotenseki` 787件、`kokusho` 0件 → 置換後: `kotenseki` 0件、`kokusho` 787件。
 - `count_basic_stats.py TSJ_ndl.tsv`: `irregular_row_count = 0`、
@@ -47,7 +80,8 @@ URLのドメインを、`kotenseki.nijl.ac.jp` から `kokusho.nijl.ac.jp` に�
 
 ## 未解決・要確認
 
-- NIJLがURLを再度変更する可能性は残る。
+- NIJLがURLを再度変更する可能性は残る（今回、1日のうちにパス形式の変更が必要になった）。
+- 修正後のURL（`/viewer/` なし）で画像が表示されることの確認。
 - HDICの別のビューア（`viewer.hdic.jp`）が同じURLを別の場所に持っていないかは、
   今回確認していない（`TSJ_ndl.tsv` の外のため）。
 - 旧ドメインが使えなくなった具体的な経緯（移転の時期、証明書の不一致の内容）。

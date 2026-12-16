@@ -7,9 +7,9 @@
 #   Buddhist monk Kukai of the Heian period 空海, c. 827-835.
 #   A Hanzi (Chinese character) dictionary.
 #
-#   Version: 1.1.125
+#   Version: 1.1.126
 #   Date published: 2016-09-27
-#   Last modified: 2026-12-04
+#   Last modified: 2026-12-17
 #
 #   Copyright (c) 2016-2026 HDIC project, IKEDA Shoju (Chair, Professor Emeritus, Hokkaido University)
 #   LI Yuan (Person in charge of text data proofreading)
@@ -17669,7 +17669,7 @@ TBID	TB_vol_radical	TB_radical	Entry	Entry_type	Entry_diff	TB_def	SYID	YYID	TB_r
 6_135_B32	v27#425	糸	𥿋	Regular		上字。	c057b044	Y27100335-1		436	2175
 6_135_B41	v27#425	糸	繮	Regular		居半反。緤馬也。	c057b045	Y27100335-2		436	2176
 6_135_B42	v27#425	糸	紛	Regular		孚云反。乱也，苦也。	c057b046	Y27100335-3		436	2176
-6_135_B51	v27#425	糸	⿱⿰民安心	Regular		上古字。	△	Y27100339-1		436	#N/A
+6_135_B51	v27#425	糸	⿱⿰民安心	Regular		上古字。	△	Y27100339-1	呂姚倶作“愍”。	436	#N/A
 6_135_B52	v27#425	糸	紂	Regular		除柳反。自關血也，紂也。	c057b051	Y27100339-2	柳：原作⿰木币。血：當作而西。	436	2176
 6_135_B61	v27#425	糸	緧	Regular		且牛反。字。	c057b052	Y27100340-1		436	2176
 6_135_B62	v27#425	糸	綇	Regular		先酒反。伴前兩足。	c057b055	Y27100343-1	揭出字：原作䋶。	436	2177
